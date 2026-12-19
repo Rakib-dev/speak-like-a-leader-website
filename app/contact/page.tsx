@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Building2, Mail, MessageCircle } from "lucide-react";
 import { ContactForm } from "@/components/forms/ContactForm";
@@ -9,11 +10,11 @@ import { Accent } from "@/components/ui/Typography";
 import { site } from "@/content/site";
 import { emailHref, socialLinks, whatsappHref } from "@/lib/contact";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Contact",
   description: `Get in touch with ${site.name} about programmes, corporate training or any question.`,
-  alternates: { canonical: "/contact" },
-};
+  path: "/contact",
+});
 
 export default function ContactPage() {
   const email = emailHref();

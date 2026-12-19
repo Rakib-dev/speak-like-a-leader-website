@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { ProgrammeCard } from "@/components/programme/ProgrammeCard";
@@ -12,12 +13,11 @@ import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Accent } from "@/components/ui/Typography";
 import { programmeHref, programmes } from "@/content/programmes";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Programmes",
-  description:
-    "Compare our leadership communication programmes: public speaking, leadership communication, career readiness and corporate learning solutions.",
-  alternates: { canonical: "/programmes" },
-};
+  description: "Compare our leadership communication programmes: public speaking, leadership communication, career readiness and corporate learning solutions.",
+  path: "/programmes",
+});
 
 const guide = [
   { who: "University student or recent graduate", need: "Speak confidently in class, competitions and interviews", slug: "speak-with-confidence" },

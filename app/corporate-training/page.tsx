@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { ArrowRight, Mail, MessageCircle } from "lucide-react";
 import { CorporateEnquiryForm } from "@/components/forms/CorporateEnquiryForm";
@@ -16,12 +17,11 @@ import { developmentAreas } from "@/content/brand";
 import { site } from "@/content/site";
 import { emailHref, whatsappHref } from "@/lib/contact";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Corporate Training",
-  description:
-    "Tailored communication and leadership training for organisations: workshops, multi-session programmes and leadership cohorts designed around your goals.",
-  alternates: { canonical: "/corporate-training" },
-};
+  description: "Tailored communication and leadership training for organisations: workshops, multi-session programmes and leadership cohorts designed around your goals.",
+  path: "/corporate-training",
+});
 
 const challenges = [
   "Ideas that are unclear or get lost in long updates",

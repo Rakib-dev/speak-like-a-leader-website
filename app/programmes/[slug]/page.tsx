@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
+import { courseSchema, JsonLd } from "@/lib/structured-data";
 import { notFound } from "next/navigation";
 import { CalendarDays, Check, Clock, Layers, Mail, MessageCircle, Users } from "lucide-react";
 import { ContactForm } from "@/components/forms/ContactForm";
@@ -25,12 +27,12 @@ export async function generateMetadata({ params }: PageProps<"/programmes/[slug]
   const { slug } = await params;
   const programme = getProgramme(slug);
   if (!programme) return {};
-  return {
+  return pageMetadata({
     title: programme.title,
     description: programme.summary,
-    alternates: { canonical: programmeHref(slug) },
-    openGraph: { title: `${programme.title} | ${site.name}`, description: programme.summary },
-  };
+    path: programmeHref(slug),
+    image: `${programmeHref(slug)}/opengraph-image`,
+  });
 }
 
 function Facts({ programme }: { programme: Programme }) {
@@ -76,6 +78,7 @@ export default async function ProgrammePage({ params }: PageProps<"/programmes/[
 
   return (
     <>
+      <JsonLd data={courseSchema(programme, programmeHref(slug))} />
       <PageHero
         eyebrow="Programme"
         title={programme.title}

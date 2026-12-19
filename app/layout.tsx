@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { JsonLd, organizationSchema, websiteSchema } from "@/lib/structured-data";
 import { Inter, Manrope, Noto_Sans_Bengali } from "next/font/google";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
@@ -57,6 +58,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${manrope.variable} ${inter.variable} ${notoBengali.variable} antialiased`}
     >
       <body className="flex min-h-dvh flex-col">
+        <JsonLd data={[organizationSchema(), websiteSchema()]} />
         <a
           href="#main"
           className="sr-only z-[60] rounded-xs bg-navy px-4 py-3 font-semibold text-ivory focus:not-sr-only focus:fixed focus:top-3 focus:left-3"

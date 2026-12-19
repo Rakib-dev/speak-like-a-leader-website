@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
+import { articleSchema, JsonLd } from "@/lib/structured-data";
 import { notFound } from "next/navigation";
 import { NewsletterSignup } from "@/components/sections/home";
 import { ProgrammeCard } from "@/components/programme/ProgrammeCard";
@@ -18,12 +20,14 @@ export async function generateMetadata({ params }: PageProps<"/resources/[slug]"
   const { slug } = await params;
   const resource = getResource(slug);
   if (!resource) return {};
-  return {
+  return pageMetadata({
     title: resource.title,
     description: resource.summary,
-    alternates: { canonical: resourceHref(slug) },
-    openGraph: { type: "article", title: resource.title, description: resource.summary, publishedTime: resource.published },
-  };
+    path: resourceHref(slug),
+    type: "article",
+    publishedTime: resource.published,
+    image: `${resourceHref(slug)}/opengraph-image`,
+  });
 }
 
 const dateFormat = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
@@ -39,6 +43,14 @@ export default async function ResourcePage({ params }: PageProps<"/resources/[sl
 
   return (
     <>
+      <JsonLd
+        data={articleSchema({
+          title: resource.title,
+          summary: resource.summary,
+          published: resource.published,
+          path: resourceHref(slug),
+        })}
+      />
       <PageHero
         eyebrow={resource.type}
         title={resource.title}

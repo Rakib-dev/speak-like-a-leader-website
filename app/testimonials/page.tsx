@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { Quote } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
@@ -9,11 +10,12 @@ import { getProgramme } from "@/content/programmes";
 import { site } from "@/content/site";
 import { publishedTestimonials } from "@/content/testimonials";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Testimonials",
   description: `What learners say about ${site.name}. Every testimonial is shared with the learner's permission.`,
-  alternates: { canonical: "/testimonials" },
-};
+  path: "/testimonials",
+  noindex: publishedTestimonials.length === 0,
+});
 
 export default function TestimonialsPage() {
   const items = publishedTestimonials;

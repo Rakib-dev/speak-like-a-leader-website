@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { NewsletterSignup } from "@/components/sections/home";
 import { ResourceCard } from "@/components/resources/ResourceCard";
 import { Container, Section } from "@/components/ui/Layout";
@@ -7,12 +8,11 @@ import { Reveal } from "@/components/ui/Reveal";
 import { Accent } from "@/components/ui/Typography";
 import { resources } from "@/content/resources";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Free Resources",
-  description:
-    "Free, practical guides on public speaking, leadership communication, feedback and interview preparation.",
-  alternates: { canonical: "/resources" },
-};
+  description: "Free, practical guides on public speaking, leadership communication, feedback and interview preparation.",
+  path: "/resources",
+});
 
 export default function ResourcesPage() {
   const items = [...resources].sort((a, b) => b.published.localeCompare(a.published));

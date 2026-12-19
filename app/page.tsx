@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import {
   BrandIntro,
   CorporateCTA,
@@ -14,11 +15,12 @@ import {
 } from "@/components/sections/home";
 import { site } from "@/content/site";
 
-export const metadata: Metadata = {
-  title: { absolute: `${site.name} | Leadership Communication & Professional Development` },
+export const metadata: Metadata = pageMetadata({
+  title: `${site.name} | Leadership Communication & Professional Development`,
+  absoluteTitle: true,
   description: site.description,
-  alternates: { canonical: "/" },
-};
+  path: "/",
+});
 
 export default function HomePage() {
   return (

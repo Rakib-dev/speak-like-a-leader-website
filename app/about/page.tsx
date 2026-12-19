@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
+import { founderSchema, JsonLd } from "@/lib/structured-data";
 import { Button } from "@/components/ui/Button";
 import { CTABand } from "@/components/ui/CTABand";
 import { ImagePlaceholder } from "@/components/ui/ImagePlaceholder";
@@ -10,11 +12,11 @@ import { Accent, Eyebrow, Heading } from "@/components/ui/Typography";
 import { Methodology } from "@/components/sections/home";
 import { site } from "@/content/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "About",
   description: `Why ${site.name} exists, what we believe and how we teach. Founded by ${site.founder.name}.`,
-  alternates: { canonical: "/about" },
-};
+  path: "/about",
+});
 
 const values = [
   { title: "Clarity", body: "We make complex ideas simple, in what we teach and in how we teach it." },
@@ -27,6 +29,7 @@ const values = [
 export default function AboutPage() {
   return (
     <>
+      <JsonLd data={founderSchema()} />
       <PageHero
         eyebrow="About us"
         title={

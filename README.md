@@ -13,8 +13,9 @@ Website for *Speak Like a Leader*, a leadership communication and professional d
 | 4. Homepage | ✅ Approved |
 | 5. Inner pages | ✅ Approved |
 | 6. Responsive optimisation | ✅ Approved |
-| 7. Forms & integrations | 🔍 Awaiting review |
-| 8–10 | Not started |
+| 7. Forms & integrations | ✅ Approved |
+| 8. SEO | 🔍 Awaiting review |
+| 9–10 | Not started |
 
 ## Documents
 - [Website plan](docs/PLAN.md): architecture, sitemap, wireframe, design system, tech stack, costs and roadmap
@@ -91,6 +92,18 @@ the submission in the terminal, so you can test them without keys.
 
 > The request formats used for Resend and MailerLite follow their public APIs but have only been tested against a
 > local stand-in so far. Send one real test of each form after connecting the accounts (Stage 10 checklist).
+
+## Search engines and social sharing
+Handled automatically. Nothing needs editing when you add a programme or article.
+- **Page titles and descriptions**: set at the top of each page with `pageMetadata()` (`lib/seo.ts`).
+- **Share previews** (LinkedIn, Facebook, WhatsApp, X): a branded image is generated for the site, each programme
+  and each article (`lib/og.tsx`). Icons for browser tabs and phones are generated the same way.
+- **Sitemap** at `/sitemap.xml` and **robots.txt** at `/robots.txt`. Vercel preview copies are hidden from search.
+- **Structured data** (`lib/structured-data.tsx`): tells Google about the organisation, founder, programmes,
+  articles and breadcrumb trails. It only repeats facts shown on the page. Social links you add to
+  `content/site.ts` are included automatically.
+- The testimonials page is hidden from search until real testimonials are added.
+- **Set `NEXT_PUBLIC_SITE_URL`** in Vercel to the real domain, or links in the sitemap and previews will be wrong.
 
 ## Content rules
 - Never commit keys, passwords or `.env` files. Secrets go in Vercel's Environment Variables.
