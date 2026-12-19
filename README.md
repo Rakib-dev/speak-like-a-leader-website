@@ -16,7 +16,7 @@ Website for *Speak Like a Leader*, a leadership communication and professional d
 | 7. Forms & integrations | ✅ Approved |
 | 8. SEO | ✅ Approved |
 | 9. Testing & QA | ✅ Approved |
-| 10. Deployment | 🔍 Code ready: follow [docs/LAUNCH.md](docs/LAUNCH.md) to go live |
+| 10. Deployment | 🟡 Test version live at https://speak-like-a-leader-website.vercel.app (Vercel Hobby). Still to do: domain, email, Pro plan (see [docs/LAUNCH.md](docs/LAUNCH.md)) |
 
 ## Documents
 - [`docs/LAUNCH.md`](docs/LAUNCH.md): **step-by-step guide to putting the site live** (Vercel, domain, email, Google)
