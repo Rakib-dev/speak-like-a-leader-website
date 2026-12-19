@@ -64,6 +64,7 @@ export function Section({
   return (
     <Tag
       data-surface={dark ? "dark" : "light"}
+      data-tone={tone}
       className={cn("relative", tones[tone], spacing[space], className)}
       {...rest}
     >

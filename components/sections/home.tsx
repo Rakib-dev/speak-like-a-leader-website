@@ -220,7 +220,7 @@ export function FounderSpotlight() {
           <Heading as="h2" className="mt-6">
             <span id="founder-heading">{site.founder.name}</span>
           </Heading>
-          <p className="mt-2 font-display text-lg font-semibold text-gold">Founder, {site.name}</p>
+          <p className="mt-2 font-display text-lg font-semibold text-(--tone-accent)">Founder, {site.name}</p>
           {/* Bio: replace with the founder's approved biography. No credentials are stated until confirmed. */}
           <div className="mt-8 grid gap-5 text-lead text-mist">
             <p>

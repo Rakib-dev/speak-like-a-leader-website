@@ -14,8 +14,9 @@ Website for *Speak Like a Leader*, a leadership communication and professional d
 | 5. Inner pages | ✅ Approved |
 | 6. Responsive optimisation | ✅ Approved |
 | 7. Forms & integrations | ✅ Approved |
-| 8. SEO | 🔍 Awaiting review |
-| 9–10 | Not started |
+| 8. SEO | ✅ Approved |
+| 9. Testing & QA | 🔍 Awaiting review |
+| 10. Deployment | Not started |
 
 ## Documents
 - [Website plan](docs/PLAN.md): architecture, sitemap, wireframe, design system, tech stack, costs and roadmap
@@ -104,6 +105,26 @@ Handled automatically. Nothing needs editing when you add a programme or article
   `content/site.ts` are included automatically.
 - The testimonials page is hidden from search until real testimonials are added.
 - **Set `NEXT_PUBLIC_SITE_URL`** in Vercel to the real domain, or links in the sitemap and previews will be wrong.
+
+## Testing
+Run everything before publishing a change:
+
+```bash
+npm run check
+```
+
+That runs the code checks (`lint`, `typecheck`), builds the site, and runs the browser tests in `tests/e2e/`
+on a desktop and a phone screen. The first time on a new computer, install the test browser once with
+`npx playwright install chromium`.
+
+The browser tests cover:
+- **Every page**: loads, has one main heading, fits the screen, no errors.
+- **Links**: no broken links or `#section` links anywhere.
+- **Navigation**: menus, dropdowns, keyboard use, skip link, visible focus.
+- **Forms**: real submissions from start to finish, error messages, spam protection. These use a stand-in for
+  the email services, so no real email is sent.
+- **SEO**: sitemap, robots.txt, titles, share images, structured data.
+- **Accessibility**: automated WCAG 2.2 AA checks (axe) on every page.
 
 ## Content rules
 - Never commit keys, passwords or `.env` files. Secrets go in Vercel's Environment Variables.

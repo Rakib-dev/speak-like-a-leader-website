@@ -87,6 +87,11 @@
   --tone-line: var(--color-line-dark);
   --tone-focus: var(--color-gold);
 }
+/* Gold on teal is only 3.3:1, too low for small text; teal sections use the lighter gold (about 6.7:1). */
+[data-tone="teal"] {
+  --tone-accent: var(--color-gold-soft);
+  --tone-focus: var(--color-gold-soft);
+}
 
 @layer base {
   html {
@@ -271,10 +276,15 @@
     list-style: none;
     padding-left: 0;
   }
-  .prose .task-list-item input {
+  /* Checklist boxes in articles are decorative: the list item's text is what's read aloud */
+  .prose .task-box {
+    display: inline-block;
+    width: 1em;
+    height: 1em;
     margin-right: 0.6em;
-    accent-color: var(--color-navy);
-    vertical-align: -0.1em;
+    border: 1.5px solid var(--color-navy);
+    border-radius: 3px;
+    vertical-align: -0.15em;
   }
   /* Wide tables scroll sideways on small screens instead of breaking the layout */
   .prose .table-scroll {

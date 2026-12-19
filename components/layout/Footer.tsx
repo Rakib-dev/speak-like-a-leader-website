@@ -41,8 +41,9 @@ export function Footer() {
       <Container>
         <div className="grid gap-12 lg:grid-cols-[1.3fr_1fr_1fr_1fr] lg:gap-10">
           <div className="max-w-sm">
-            <Link href="/" aria-label="Speak Like a Leader, home" className="inline-block rounded-xs">
+            <Link href="/" className="inline-block rounded-xs">
               <Logo tone="light" />
+              <span className="sr-only">, home</span>
             </Link>
             <p className="mt-6 font-display text-lg font-semibold text-ivory">{site.tagline}</p>
             <p className="mt-3 text-sm leading-relaxed text-mist">

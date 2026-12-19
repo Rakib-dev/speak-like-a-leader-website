@@ -49,12 +49,12 @@ function Facts({ programme }: { programme: Programme }) {
       {facts.length > 0 && (
         <dl className="mt-5 grid gap-4">
           {facts.map(({ icon: Icon, label, value }) => (
-            <div key={label} className="flex items-start gap-3">
-              <Icon aria-hidden className="mt-0.5 size-5 text-gold-deep" strokeWidth={1.5} />
-              <div>
-                <dt className="text-sm text-ink-muted">{label}</dt>
-                <dd className="font-semibold">{value}</dd>
-              </div>
+            <div key={label} className="pl-8">
+              <dt className="relative text-sm text-ink-muted">
+                <Icon aria-hidden className="absolute top-0.5 -left-8 size-5 text-gold-deep" strokeWidth={1.5} />
+                {label}
+              </dt>
+              <dd className="font-semibold">{value}</dd>
             </div>
           ))}
         </dl>

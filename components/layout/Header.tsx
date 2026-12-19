@@ -77,8 +77,9 @@ export function Header() {
       {/* Frosted background on its own layer: a blur on the header itself would trap the fixed mobile menu inside it */}
       <div aria-hidden className="absolute inset-0 -z-10 bg-ivory/92 backdrop-blur-md" />
       <div className="mx-auto flex h-[4.5rem] w-full max-w-site items-center justify-between gap-6 px-5 sm:px-8 lg:h-20 lg:px-10">
-        <Link href="/" aria-label="Speak Like a Leader, home" className="rounded-xs">
+        <Link href="/" className="rounded-xs">
           <Logo />
+          <span className="sr-only">, home</span>
         </Link>
 
         {/* Desktop navigation */}
