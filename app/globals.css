@@ -165,3 +165,114 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Long-form text (resource articles, legal pages) */
+@layer components {
+  .prose {
+    max-width: var(--container-prose);
+    font-size: 1.0625rem;
+    line-height: 1.75;
+    color: var(--color-ink);
+  }
+  .prose > * + * {
+    margin-top: 1.25em;
+  }
+  .prose h2 {
+    margin-top: 2.2em;
+    font-size: var(--text-h3);
+    line-height: 1.25;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+  }
+  .prose h3 {
+    margin-top: 1.8em;
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-weight: 700;
+  }
+  .prose h2 + *,
+  .prose h3 + * {
+    margin-top: 0.6em;
+  }
+  .prose p,
+  .prose li {
+    color: var(--color-ink-muted);
+  }
+  .prose strong {
+    color: var(--color-ink);
+    font-weight: 600;
+  }
+  .prose a {
+    color: var(--color-navy);
+    font-weight: 500;
+    text-decoration: underline;
+    text-decoration-color: var(--color-gold);
+    text-underline-offset: 4px;
+  }
+  .prose a:hover {
+    color: var(--color-gold-deep);
+  }
+  .prose ul,
+  .prose ol {
+    padding-left: 1.3em;
+  }
+  .prose ul {
+    list-style: disc;
+  }
+  .prose ol {
+    list-style: decimal;
+  }
+  .prose li + li {
+    margin-top: 0.5em;
+  }
+  .prose li::marker {
+    color: var(--color-gold-deep);
+    font-weight: 600;
+  }
+  .prose blockquote {
+    border-left: 2px solid var(--color-gold);
+    padding: 0.2em 0 0.2em 1.25em;
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    font-weight: 600;
+    line-height: 1.5;
+    color: var(--color-navy);
+  }
+  .prose blockquote p {
+    color: inherit;
+  }
+  .prose hr {
+    margin: 2.5em 0;
+    border-color: var(--color-line);
+  }
+  .prose table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+  }
+  .prose th,
+  .prose td {
+    border-bottom: 1px solid var(--color-line);
+    padding: 0.7em 0.8em 0.7em 0;
+    text-align: left;
+    vertical-align: top;
+  }
+  .prose th {
+    font-family: var(--font-display);
+    color: var(--color-navy);
+  }
+  /* Checklists ("- [ ] item") */
+  .prose .contains-task-list {
+    list-style: none;
+    padding-left: 0;
+  }
+  .prose .task-list-item input {
+    margin-right: 0.6em;
+    accent-color: var(--color-navy);
+    vertical-align: -0.1em;
+  }
+  /* Wide tables scroll sideways on small screens instead of breaking the layout */
+  .prose .table-scroll {
+    overflow-x: auto;
+  }
+}

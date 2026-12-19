@@ -10,15 +10,16 @@ Website for *Speak Like a Leader*, a leadership communication and professional d
 | 1. Brand & architecture | ✅ Approved |
 | 2. Sitemap & content outline | ✅ Approved |
 | 3. Design system | ✅ Approved (reference at `/styleguide`) |
-| 4. Homepage | 🔍 Awaiting review |
-| 5–10 | Not started |
+| 4. Homepage | ✅ Approved |
+| 5. Inner pages | 🔍 Awaiting review |
+| 6–10 | Not started |
 
 ## Documents
 - [Website plan](docs/PLAN.md): architecture, sitemap, wireframe, design system, tech stack, costs and roadmap
 - [Content outline](docs/CONTENT-OUTLINE.md): page-by-page content, URLs and user journeys
 
 ## Stack
-Next.js 16 (App Router) · TypeScript · Tailwind CSS v4 · Lucide icons · zod · GitHub · Vercel
+Next.js 16 (App Router) · TypeScript · Tailwind CSS v4 · MDX · Lucide icons · zod · GitHub · Vercel
 
 ## Run it on your computer
 Requires [Node.js](https://nodejs.org) 20.9 or newer.
@@ -47,10 +48,25 @@ Other commands: `npm run build` (production build) · `npm run lint` (code check
 | `content/site.ts` | Site name, tagline, contact details and social links: edit here once, used everywhere |
 | `content/programmes.ts` | The four programmes (draft text to confirm) |
 | `content/brand.ts` | Philosophy, development areas, methodology |
-| `content/resources.ts` | Free resources list |
+| `content/resources.ts` | Free resources list (title, summary, type, date) |
+| `content/articles/*.mdx` | Resource article text, written in Markdown |
+| `content/legal/*.mdx` | Privacy Policy and Terms text |
+| `content/forms.ts` | Dropdown and checkbox options used in the forms |
 | `content/testimonials.ts` | Real, consented testimonials only (empty until supplied) |
 | `lib/` | Small helpers |
 | `docs/` | Planning documents |
+
+## Common edits
+**Add a resource article**
+1. Create `content/articles/your-article-slug.mdx` and write the article in Markdown.
+2. Add an entry with the same slug to the `resources` list in `content/resources.ts`.
+3. Add one line for it to `resourceBodies` in the same file.
+
+**Add a testimonial**: only with the person's written permission. Add an entry to `content/testimonials.ts`; the homepage and Testimonials page show it automatically.
+
+**Add contact details**: fill in `contact` and `social` in `content/site.ts`; WhatsApp, email and social links appear across the site automatically.
+
+**Legal pages**: fill in `legal` in `content/site.ts`. The "Draft" notice disappears when `reviewed` is set to `true` after legal review.
 
 ## Content rules
 - Never commit keys, passwords or `.env` files. Secrets go in Vercel's Environment Variables.

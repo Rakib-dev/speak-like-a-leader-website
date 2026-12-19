@@ -23,6 +23,14 @@ export const site = {
     whatsapp: null as string | null,
     responseTime: null as string | null, // e.g. "within two working days"
   },
+  /** Details for the Privacy Policy and Terms. Set `reviewed` to true once a lawyer has checked them. */
+  legal: {
+    businessName: null as string | null, // registered business or trading name, if different
+    city: null as string | null, // e.g. "Dhaka, Bangladesh"
+    jurisdiction: null as string | null, // governing law, e.g. "Bangladesh"
+    lastUpdated: "2026-12-19",
+    reviewed: false,
+  },
   social: {
     linkedin: null as string | null,
     facebook: null as string | null,

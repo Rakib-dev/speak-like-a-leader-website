@@ -61,8 +61,8 @@ export function NewsletterForm() {
         />
         {/* Honeypot: hidden from people and screen readers */}
         <div aria-hidden className="absolute -left-[9999px] h-px w-px overflow-hidden">
-          <label htmlFor="newsletter-company">Company</label>
-          <input id="newsletter-company" name="company" type="text" tabIndex={-1} autoComplete="off" />
+          <label htmlFor="newsletter-website">Company website</label>
+          <input id="newsletter-website" name="website" type="text" tabIndex={-1} autoComplete="off" />
         </div>
         <Button type="submit" size="lg" disabled={state.status === "submitting"} className="sm:w-auto">
           {state.status === "submitting" ? "Subscribing…" : "Subscribe"}

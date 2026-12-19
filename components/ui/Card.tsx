@@ -20,7 +20,9 @@ export function Card({
     <Tag
       data-surface="light"
       className={cn(
-        "relative rounded-card border border-line bg-white p-7 text-ink md:p-8",
+        "relative rounded-card border border-line p-7 text-ink md:p-8",
+        // White by default; a background passed in className (e.g. bg-ivory) replaces it.
+        !/(^|\s)bg-/.test(className ?? "") && "bg-white",
         interactive &&
           "transition-[box-shadow,transform,border-color] duration-300 ease-out-soft hover:-translate-y-0.5 hover:border-gold/60 hover:shadow-lift focus-within:shadow-lift",
         className,
