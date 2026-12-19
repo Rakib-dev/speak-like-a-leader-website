@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 
 export type SubmitState = {
   status: "idle" | "submitting" | "success" | "error";
@@ -13,9 +13,14 @@ export type SubmitState = {
  * Shared submit logic for every form: sends the fields as JSON to `endpoint`,
  * then shows a success message or the server's error messages.
  * Checkbox groups (several boxes with the same name) are sent as arrays.
+ * It also sends how long the form was open (`elapsedMs`): bots submit instantly, people don't.
  */
 export function useFormSubmit(endpoint: string, successMessage: string) {
   const [state, setState] = useState<SubmitState>({ status: "idle" });
+  const openedAt = useRef(0);
+  useEffect(() => {
+    openedAt.current = Date.now();
+  }, []);
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -27,12 +32,13 @@ export function useFormSubmit(endpoint: string, successMessage: string) {
       const isGroup = form.querySelectorAll(`input[type=checkbox][name="${key}"]`).length > 1;
       data[key] = isGroup ? values : values[0];
     }
+    const payload = { ...data, elapsedMs: openedAt.current ? Date.now() - openedAt.current : 0 };
     setState({ status: "submitting" });
     try {
       const res = await fetch(endpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data),
+        body: JSON.stringify(payload),
       });
       const body = (await res.json().catch(() => ({}))) as {
         message?: string;
@@ -44,6 +50,11 @@ export function useFormSubmit(endpoint: string, successMessage: string) {
           message: body.message ?? "This form isn't available just yet. Please try again soon.",
           fieldErrors: body.errors,
         });
+        // Move the cursor to the first field with a problem, so keyboard and screen-reader users land on it.
+        const first = body.errors ? Object.keys(body.errors)[0] : undefined;
+        if (first) {
+          requestAnimationFrame(() => form.querySelector<HTMLElement>(`[name="${CSS.escape(first)}"]`)?.focus());
+        }
         return;
       }
       form.reset();
