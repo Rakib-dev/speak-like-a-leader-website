@@ -1,0 +1,167 @@
+@import "tailwindcss";
+
+/*
+ * Speak Like a Leader: design tokens
+ * ---------------------------------------------------------------
+ * Every colour, font and size used on the site is defined here once.
+ * Tailwind turns each token into utility classes, e.g. --color-navy → bg-navy, text-navy.
+ *
+ * Contrast (WCAG AA needs 4.5:1 for normal text, 3:1 for large text):
+ *   navy on ivory 13.1 · gold on navy 5.3 · gold-deep on ivory 5.2
+ *   ink-muted on ivory 6.4 · ivory on teal 8.2 · gold on teal 3.3 (large text only)
+ *   gold on ivory 2.5 → never use gold for text on light backgrounds; use gold-deep.
+ */
+
+@theme {
+  /* Brand palette */
+  --color-navy: #152b36;
+  --color-navy-900: #0e1f28;
+  --color-gold: #b89562;
+  --color-gold-deep: #7e6034;
+  --color-gold-soft: #e9dcc6;
+  --color-ivory: #f5f2eb;
+  --color-ivory-200: #ebe5d9;
+  --color-teal: #344c4a;
+  --color-white: #ffffff;
+
+  /* Text and lines */
+  --color-ink: #152b36;
+  --color-ink-muted: #4a5a62;
+  --color-mist: #c3ccce; /* secondary text on navy/teal */
+  --color-line: #ddd5c6; /* hairline borders on ivory/white */
+  --color-line-dark: rgb(245 242 235 / 0.14); /* hairlines on navy/teal */
+  --color-error: #a33a2c;
+  --color-success: #2f6b4f;
+
+  /* Typography */
+  --font-sans: var(--font-inter), var(--font-bengali), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-manrope), var(--font-bengali), ui-sans-serif, system-ui, sans-serif;
+
+  /* Fluid type scale: grows smoothly from mobile (≈360px) to desktop (≈1440px) */
+  --text-display: clamp(2.75rem, 1.9rem + 3.8vw, 5.25rem);
+  --text-display--line-height: 1.02;
+  --text-display--letter-spacing: -0.03em;
+  --text-h1: clamp(2.25rem, 1.7rem + 2.4vw, 3.75rem);
+  --text-h1--line-height: 1.06;
+  --text-h1--letter-spacing: -0.025em;
+  --text-h2: clamp(1.75rem, 1.4rem + 1.6vw, 2.75rem);
+  --text-h2--line-height: 1.12;
+  --text-h2--letter-spacing: -0.02em;
+  --text-h3: clamp(1.25rem, 1.15rem + 0.45vw, 1.625rem);
+  --text-h3--line-height: 1.25;
+  --text-h3--letter-spacing: -0.01em;
+  --text-lead: clamp(1.125rem, 1.07rem + 0.25vw, 1.3125rem);
+  --text-lead--line-height: 1.6;
+  --text-eyebrow: 0.78rem;
+  --text-eyebrow--line-height: 1.2;
+  --text-eyebrow--letter-spacing: 0.14em;
+
+  /* Shape and depth */
+  --radius-xs: 4px;
+  --radius-card: 12px;
+  --shadow-card: 0 1px 2px rgb(21 43 54 / 0.04), 0 8px 24px -12px rgb(21 43 54 / 0.12);
+  --shadow-lift: 0 2px 4px rgb(21 43 54 / 0.05), 0 18px 40px -16px rgb(21 43 54 / 0.22);
+
+  /* Motion */
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Layout */
+  --container-site: 75rem; /* 1200px */
+  --container-prose: 42rem;
+}
+
+/*
+ * Surface-aware colours. Any element marked data-surface="light" or "dark"
+ * resets these for everything inside it; the nearest surface wins.
+ */
+:root,
+[data-surface="light"] {
+  --tone-accent: var(--color-gold-deep);
+  --tone-muted: var(--color-ink-muted);
+  --tone-line: var(--color-line);
+  --tone-focus: var(--color-gold-deep);
+}
+[data-surface="dark"] {
+  --tone-accent: var(--color-gold);
+  --tone-muted: var(--color-mist);
+  --tone-line: var(--color-line-dark);
+  --tone-focus: var(--color-gold);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-ivory);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background-color: var(--color-gold-soft);
+    color: var(--color-navy);
+  }
+
+  /* Focus ring: gold-deep on light surfaces, gold on dark ones */
+  :focus-visible {
+    outline: 2px solid var(--tone-focus);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  /* Bangla text: slightly taller line-height for readable conjuncts */
+  :lang(bn) {
+    line-height: 1.8;
+  }
+}
+
+/* Scroll-reveal animation (see components/ui/Reveal.tsx) */
+@layer components {
+  .reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition:
+      opacity 0.7s var(--ease-out-soft),
+      transform 0.7s var(--ease-out-soft);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+  .reveal[data-visible="true"] {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
