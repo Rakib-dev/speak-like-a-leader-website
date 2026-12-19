@@ -40,5 +40,8 @@
     "@axe-core/playwright": {
       "playwright-core": "1.63.0"
     }
+  },
+  "engines": {
+    "node": ">=20.9.0"
   }
 }

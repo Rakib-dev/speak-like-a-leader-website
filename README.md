@@ -15,10 +15,11 @@ Website for *Speak Like a Leader*, a leadership communication and professional d
 | 6. Responsive optimisation | ✅ Approved |
 | 7. Forms & integrations | ✅ Approved |
 | 8. SEO | ✅ Approved |
-| 9. Testing & QA | 🔍 Awaiting review |
-| 10. Deployment | Not started |
+| 9. Testing & QA | ✅ Approved |
+| 10. Deployment | 🔍 Code ready: follow [docs/LAUNCH.md](docs/LAUNCH.md) to go live |
 
 ## Documents
+- [`docs/LAUNCH.md`](docs/LAUNCH.md): **step-by-step guide to putting the site live** (Vercel, domain, email, Google)
 - [Website plan](docs/PLAN.md): architecture, sitemap, wireframe, design system, tech stack, costs and roadmap
 - [Content outline](docs/CONTENT-OUTLINE.md): page-by-page content, URLs and user journeys
 

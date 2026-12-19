@@ -14,8 +14,15 @@ export const site = {
     name: "Md. Rakib Hossain",
     role: "Founder",
   },
-  /** Live site address. Set NEXT_PUBLIC_SITE_URL in Vercel once the domain is chosen. */
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+  /**
+   * Live site address. Set NEXT_PUBLIC_SITE_URL in Vercel once the domain is chosen.
+   * Until then, on Vercel it falls back to the project's live Vercel address.
+   */
+  url:
+    process.env.NEXT_PUBLIC_SITE_URL ??
+    (process.env.VERCEL_PROJECT_PRODUCTION_URL
+      ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+      : "http://localhost:3000"),
   locale: "en_GB",
   contact: {
     email: null as string | null, // e.g. "hello@yourdomain.com"
