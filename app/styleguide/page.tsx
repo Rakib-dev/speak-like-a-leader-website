@@ -73,7 +73,7 @@ function GuideHeader({ number, title, children }: { number: string; title: strin
 
 export default function StyleguidePage() {
   return (
-    <main id="main">
+    <div>
       {/* Cover */}
       <Section tone="navy" space="lg">
         <Container>
@@ -394,6 +394,6 @@ export default function StyleguidePage() {
           </div>
         </Container>
       </Section>
-    </main>
+    </div>
   );
 }

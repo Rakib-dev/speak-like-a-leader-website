@@ -9,8 +9,9 @@ Website for *Speak Like a Leader*, a leadership communication and professional d
 |---|---|
 | 1. Brand & architecture | ✅ Approved |
 | 2. Sitemap & content outline | ✅ Approved |
-| 3. Design system | 🔍 Awaiting review: see `/styleguide` |
-| 4–10 | Not started |
+| 3. Design system | ✅ Approved (reference at `/styleguide`) |
+| 4. Homepage | 🔍 Awaiting review |
+| 5–10 | Not started |
 
 ## Documents
 - [Website plan](docs/PLAN.md): architecture, sitemap, wireframe, design system, tech stack, costs and roadmap
@@ -39,8 +40,15 @@ Other commands: `npm run build` (production build) · `npm run lint` (code check
 |---|---|
 | `app/` | Pages (each folder is a URL) and global styles (`globals.css` holds all design tokens) |
 | `components/ui/` | Reusable building blocks: Button, Section, Container, Heading, Card, form fields, Reveal |
+| `components/layout/` | Header, Footer, mobile action bar |
+| `components/sections/` | Page sections (homepage sections live in `home.tsx`) |
+| `components/forms/` | Forms (newsletter; contact and enquiry forms come in Stage 7) |
 | `components/brand/` | Interim logo and monogram |
 | `content/site.ts` | Site name, tagline, contact details and social links: edit here once, used everywhere |
+| `content/programmes.ts` | The four programmes (draft text to confirm) |
+| `content/brand.ts` | Philosophy, development areas, methodology |
+| `content/resources.ts` | Free resources list |
+| `content/testimonials.ts` | Real, consented testimonials only (empty until supplied) |
 | `lib/` | Small helpers |
 | `docs/` | Planning documents |
 

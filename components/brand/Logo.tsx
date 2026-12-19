@@ -42,7 +42,7 @@ export function Logo({
       )}
     >
       <Monogram className={cn("size-9", tone === "dark" ? "text-gold-deep" : "text-gold")} />
-      <span className="flex flex-col leading-none">
+      <span className="flex flex-col leading-none whitespace-nowrap">
         <span className="font-display text-[1.05rem] font-extrabold tracking-[-0.02em]">
           Speak Like a Leader
         </span>
