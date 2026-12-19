@@ -180,7 +180,7 @@ export function Checkbox({
           aria-invalid={error ? true : undefined}
           aria-describedby={error ? `${id}-error` : undefined}
           className={cn(
-            "mt-1 size-[1.125rem] shrink-0 cursor-pointer rounded-[3px] border-line accent-navy",
+            "mt-0.5 size-5 shrink-0 cursor-pointer rounded-[3px] border-line accent-navy",
             className,
           )}
           {...props}

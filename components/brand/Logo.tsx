@@ -48,7 +48,7 @@ export function Logo({
         </span>
         <span
           className={cn(
-            "mt-1 font-sans text-[0.6rem] font-semibold tracking-[0.2em] uppercase",
+            "mt-1 font-sans text-[0.6875rem] font-semibold tracking-[0.14em] uppercase",
             tone === "dark" ? "text-ink-muted" : "text-mist",
           )}
         >

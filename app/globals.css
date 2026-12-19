@@ -103,6 +103,11 @@
     text-rendering: optimizeLegibility;
   }
 
+  /* Jump links (#enquire etc.) stop below the sticky header instead of underneath it */
+  [id] {
+    scroll-margin-top: 6rem;
+  }
+
   h1,
   h2,
   h3,

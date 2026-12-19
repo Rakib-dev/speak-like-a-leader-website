@@ -224,7 +224,7 @@ export default async function ProgrammePage({ params }: PageProps<"/programmes/[
       )}
 
       {/* Enquiry */}
-      <Section tone="white" id="enquire" className="scroll-mt-20">
+      <Section tone="white" id="enquire">
         <Container className="grid gap-12 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-4">
             <Eyebrow>Enquire</Eyebrow>

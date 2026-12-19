@@ -18,10 +18,10 @@ function FooterColumn({ title, links }: { title: string; links: { label: string;
   return (
     <div>
       <h2 className="font-sans text-eyebrow font-semibold text-gold uppercase">{title}</h2>
-      <ul className="mt-5 grid gap-3">
+      <ul className="mt-4 grid gap-1">
         {links.map((l) => (
           <li key={l.href}>
-            <Link href={l.href} className="text-mist transition-colors hover:text-ivory">
+            <Link href={l.href} className="inline-block py-1.5 text-mist transition-colors hover:text-ivory">
               {l.label}
             </Link>
           </li>
@@ -55,7 +55,7 @@ export function Footer() {
 
           <div>
             <h2 className="font-sans text-eyebrow font-semibold text-gold uppercase">Get in touch</h2>
-            <ul className="mt-5 grid gap-3">
+            <ul className="mt-4 grid gap-1 [&_a]:py-1.5">
               {email && (
                 <li>
                   <a href={email} className="inline-flex items-center gap-2 text-mist hover:text-ivory">
@@ -103,7 +103,7 @@ export function Footer() {
           <p>
             © <CopyrightYear /> {site.name}. Founded by {site.founder.name}.
           </p>
-          <ul className="flex gap-6">
+          <ul className="flex flex-wrap gap-x-6 gap-y-1 [&_a]:inline-block [&_a]:py-1.5">
             {footerNav.legal.map((l) => (
               <li key={l.href}>
                 <Link href={l.href} className="hover:text-ivory">

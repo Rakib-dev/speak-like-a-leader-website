@@ -11,8 +11,9 @@ Website for *Speak Like a Leader*, a leadership communication and professional d
 | 2. Sitemap & content outline | ✅ Approved |
 | 3. Design system | ✅ Approved (reference at `/styleguide`) |
 | 4. Homepage | ✅ Approved |
-| 5. Inner pages | 🔍 Awaiting review |
-| 6–10 | Not started |
+| 5. Inner pages | ✅ Approved |
+| 6. Responsive optimisation | 🔍 Awaiting review |
+| 7–10 | Not started |
 
 ## Documents
 - [Website plan](docs/PLAN.md): architecture, sitemap, wireframe, design system, tech stack, costs and roadmap

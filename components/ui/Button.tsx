@@ -23,7 +23,7 @@ type Size = "sm" | "md" | "lg";
 const base =
   "group inline-flex items-center justify-center gap-2 font-display font-semibold tracking-[-0.005em] " +
   "transition-[background-color,color,border-color,box-shadow,transform] duration-200 ease-out-soft " +
-  "disabled:pointer-events-none disabled:opacity-50 whitespace-nowrap";
+  "disabled:pointer-events-none disabled:opacity-50 text-center leading-tight";
 
 const variants: Record<Variant, string> = {
   primary:
@@ -33,13 +33,14 @@ const variants: Record<Variant, string> = {
     "rounded-xs border border-navy/25 text-navy hover:border-navy hover:bg-navy hover:text-ivory",
   "outline-light":
     "rounded-xs border border-ivory/35 text-ivory hover:border-ivory hover:bg-ivory hover:text-navy",
-  link: "text-current underline-offset-[6px] decoration-gold hover:underline",
+  link: "py-1.5 text-current underline-offset-[6px] decoration-gold hover:underline",
 };
 
 const sizes: Record<Size, string> = {
-  sm: "h-10 px-4 text-sm",
-  md: "h-12 px-6 text-[0.95rem]",
-  lg: "h-14 px-8 text-base",
+  // min-height (not fixed height) so long labels can wrap onto two lines on narrow phones
+  sm: "min-h-10 px-4 py-2 text-sm",
+  md: "min-h-12 px-6 py-2.5 text-[0.95rem]",
+  lg: "min-h-14 px-7 py-3 text-base sm:px-8",
 };
 
 type CommonProps = {

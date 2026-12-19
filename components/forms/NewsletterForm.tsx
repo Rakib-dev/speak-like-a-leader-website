@@ -57,7 +57,7 @@ export function NewsletterForm() {
           required
           autoComplete="email"
           placeholder="Your email address"
-          className="h-14 w-full flex-1 rounded-xs border border-line bg-white px-5 text-base text-ink placeholder:text-ink-muted/70 focus:border-navy focus:ring-4 focus:ring-gold/25 focus:outline-none"
+          className="h-14 w-full rounded-xs sm:flex-1 border border-line bg-white px-5 text-base text-ink placeholder:text-ink-muted/70 focus:border-navy focus:ring-4 focus:ring-gold/25 focus:outline-none"
         />
         {/* Honeypot: hidden from people and screen readers */}
         <div aria-hidden className="absolute -left-[9999px] h-px w-px overflow-hidden">

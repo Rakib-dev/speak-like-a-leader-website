@@ -225,7 +225,7 @@ export default function CorporateTrainingPage() {
       </Section>
 
       {/* Enquiry form */}
-      <Section tone="white" id="enquire" className="scroll-mt-20">
+      <Section tone="white" id="enquire">
         <Container className="grid gap-12 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-4">
             <Eyebrow>Corporate enquiry</Eyebrow>

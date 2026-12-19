@@ -73,7 +73,7 @@ export function Hero() {
           </dl>
         </div>
 
-        <div className="relative mx-auto w-full max-w-md lg:col-span-5 lg:col-start-8 lg:max-w-none lg:pl-10">
+        <div className="relative mx-auto w-full max-w-sm lg:col-span-5 lg:col-start-8 lg:max-w-none lg:pl-10">
           <ImagePlaceholder label="Founder portrait" ratio="4/5" tone="teal" className="shadow-lift" />
           <div className="absolute -bottom-6 left-4 rounded-card border border-line bg-ivory px-5 py-4 text-navy shadow-lift sm:left-0 lg:-left-2">
             <p className="font-display font-bold">{site.founder.name}</p>
