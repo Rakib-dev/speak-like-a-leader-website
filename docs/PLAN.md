@@ -17,7 +17,7 @@ Status: Planning only. No code written yet.
 | Vercel CLI | Not installed | Not needed: Vercel deploys straight from GitHub. |
 | Disk / memory | 60 GB free / 15 GB | Plenty. |
 
-**Important:** this is a temporary cloud workspace. Files here are deleted when the session ends, so the project must live in a **GitHub repository** from day one. The project lives in the public GitHub repository `Rakib-dev/speak-like-a-leader-website`, and every stage gets committed and pushed there.
+**Important:** this is a temporary cloud workspace. Files here are deleted when the session ends, so the project must live in a **GitHub repository** from day one. The project lives in the public GitHub repository `speakwithrakib/speak-like-a-leader-website`, and every stage gets committed and pushed there.
 
 ---
 
@@ -246,7 +246,7 @@ No UI kits, no animation libraries, no database, no paid CMS.
 |---|---|---|
 | Framework | Next.js (latest stable, App Router) + TypeScript | Fast pre-built pages, great SEO, type checking catches mistakes early |
 | Styling | Tailwind CSS v4 with brand tokens | Design system lives in one place; consistent spacing/colours |
-| Code hosting | GitHub (public repo `Rakib-dev/speak-like-a-leader-website`) | Version history; Vercel deploys from it automatically |
+| Code hosting | GitHub (public repo `speakwithrakib/speak-like-a-leader-website`) | Version history; Vercel deploys from it automatically |
 | Website hosting | Vercel | Push to GitHub → site updates in ~1 minute; free HTTPS; preview links for every change |
 | Contact + corporate forms | Next.js API route → **Resend** email | Free tier (~3,000 emails/month); you receive each enquiry in your inbox with a reply-to set to the sender |
 | Spam protection | Honeypot field + time check + server validation + basic rate limit | Invisible to real users; no CAPTCHA annoyance. Cloudflare Turnstile (free) can be added if spam appears |
@@ -334,4 +334,4 @@ Each stage ends with a **checkpoint**: I show you a preview / screenshots, you a
 1. **Approve the plan** as written, or list changes.
 2. **Hosting**: Vercel Pro at launch (recommended) vs. a free commercial-friendly host.
 3. **Bangla**: English-only at launch with Bangla-ready fonts (recommended), or bilingual from day one.
-4. **Repository**: ✅ Created — `Rakib-dev/speak-like-a-leader-website` (public). Never commit keys or `.env` files.
+4. **Repository**: ✅ Created — `speakwithrakib/speak-like-a-leader-website` (public). Never commit keys or `.env` files.

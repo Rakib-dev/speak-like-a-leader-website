@@ -4,7 +4,7 @@ Speak Like a Leader · Founder: Md. Rakib Hossain
 Status: **Draft for approval.** All copy below is a first draft for you to edit.
 Items marked **[YOU]** need your real information — I will not invent them.
 
-Defaults applied (change any time): Vercel Pro at launch · English first, Bangla-ready fonts · GitHub repo `Rakib-dev/speak-like-a-leader-website`.
+Defaults applied (change any time): Vercel Pro at launch · English first, Bangla-ready fonts · GitHub repo `speakwithrakib/speak-like-a-leader-website`.
 
 ---
 
