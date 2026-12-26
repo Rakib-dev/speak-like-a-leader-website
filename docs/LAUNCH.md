@@ -43,7 +43,7 @@ You can start on Vercel's free trial and test everything before paying.
 ## Step 1: Put the site online with Vercel (about 10 minutes)
 
 1. Go to **vercel.com** and choose **Sign up**, then **Continue with GitHub**. Use the GitHub account that owns
-   `Rakib-dev/speak-like-a-leader-website`.
+   `speakwithrakib/speak-like-a-leader-website`.
 2. Choose the **Pro** plan (or the Pro trial).
 3. Click **Add New… → Project**. Find `speak-like-a-leader-website` and click **Import**.
    If it isn't listed, click **Adjust GitHub App Permissions** and allow access to that repository.

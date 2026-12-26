@@ -17,7 +17,7 @@ Then open http://localhost:8000
 2. On GitHub: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
 3. **Actions → Landing page → Run workflow**.
 
-The page appears at https://rakib-dev.github.io/speak-like-a-leader-website/
+The page appears at https://speakwithrakib.github.io/speak-like-a-leader-website/
 After this, every change to `landing/` on `main` is published automatically.
 
 **Facebook preview:** after publishing, or after changing the share image, paste the address into the
