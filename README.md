@@ -61,6 +61,7 @@ Other commands: `npm run build` (production build) · `npm run lint` (code check
 | `content/testimonials.ts` | Real, consented testimonials only (empty until supplied) |
 | `lib/` | Small helpers; `lib/validation.ts` holds the form rules, `lib/server/` sends email and handles spam |
 | `docs/` | Planning documents |
+| `landing/` | Stand-alone registration page for *Stage Fear to Stage Power*, published to GitHub Pages (see [landing/README.md](landing/README.md)) |
 
 ## Common edits
 **Add a resource article**
